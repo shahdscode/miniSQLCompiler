@@ -1,0 +1,99 @@
+-- 1. Unknown start token (no statement keyword)
+table students (id INT);
+
+-- 2. CREATE missing TABLE
+CREATE students (id INT);
+
+-- 3. CREATE missing table name
+CREATE TABLE (id INT);
+
+-- 4. CREATE missing column type
+CREATE TABLE students (id);
+
+-- 5. CREATE invalid type
+CREATE TABLE students (id BOOLEAN);
+
+-- 6. CREATE missing closing parenthesis
+CREATE TABLE students (id INT, name TEXT;
+
+-- 7. CREATE missing semicolon
+CREATE TABLE students (id INT)
+
+-- 8. INSERT missing INTO
+INSERT students VALUES (1, "Ali");
+
+-- 9. INSERT missing VALUES
+INSERT INTO students (1, "Ali");
+
+-- 10. INSERT missing '('
+INSERT INTO students VALUES 1, "Ali");
+
+-- 11. INSERT invalid value
+INSERT INTO students VALUES (@, #);
+
+-- 12. INSERT missing ')'
+INSERT INTO students VALUES (1, "Ali";
+
+-- 13. SELECT missing select list
+SELECT FROM students;
+
+-- 14. SELECT invalid column list
+SELECT , name FROM students;
+
+-- 15. SELECT missing FROM
+SELECT id students;
+
+-- 16. SELECT missing table name
+SELECT id FROM;
+
+-- 17. SELECT invalid WHERE condition
+SELECT id FROM students WHERE;
+
+-- 18. WHERE missing comparison operator
+SELECT id FROM students WHERE age 20;
+
+-- 19. WHERE missing right expression
+SELECT id FROM students WHERE age = ;
+
+-- 20. WHERE invalid logical operator
+SELECT id FROM students WHERE age = 20 XOR name = "Ali";
+
+-- 21. WHERE unclosed parenthesis
+SELECT id FROM students WHERE (age > 20;
+
+-- 22. UPDATE missing table name
+UPDATE SET age = 30;
+
+-- 23. UPDATE missing SET
+UPDATE students age = 30;
+
+-- 24. UPDATE invalid assignment
+UPDATE students SET = 30;
+
+-- 25. UPDATE missing expression
+UPDATE students SET age = ;
+
+-- 26. UPDATE invalid WHERE
+UPDATE students SET age = 30 WHERE age >;
+
+-- 27. DELETE missing FROM
+DELETE students WHERE age = 20;
+
+-- 28. DELETE missing table name
+DELETE FROM WHERE age = 20;
+
+-- 29. DELETE invalid WHERE
+DELETE FROM students WHERE age ;
+
+-- 30. Expression error (operator without operand)
+SELECT (5 + ) FROM students;
+
+-- 31. Factor error (unexpected token)
+SELECT * FROM students WHERE age = * 5;
+
+-- 32. Random tokens
+@@@ ### $$$
+
+-- 33. Missing semicolon between statements
+SELECT * FROM students
+SELECT * FROM students;
